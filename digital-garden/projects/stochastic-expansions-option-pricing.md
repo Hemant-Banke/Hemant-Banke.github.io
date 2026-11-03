@@ -7,6 +7,11 @@ byline: with Vicky Gupta, Kushpreet Singh Â· guided by Prof. Diganta Mukherjee Â
 links:
   - label: summary report
     href: /artifacts/project_reports/More%20Stochastic%20Expansions%20for%20pricing%20vanilla%20options%20with%20cash%20dividents.pdf
+figures:
+  - src: /artifacts/figures/stochastic-expansions-option-pricing/price-jump.webp
+    caption: "Option price across maturity, jumping at the dividend date"
+  - src: /artifacts/figures/stochastic-expansions-option-pricing/black-vol-error.webp
+    caption: "Error in Black volatility of the expansion variants"
 ---
 
 *Supervisor: Prof. Dr. Diganta Mukherjee*

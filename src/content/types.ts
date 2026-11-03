@@ -10,6 +10,12 @@ export interface Artifact {
   href: string;
 }
 
+// A figure lifted from a page's attachments (frontmatter `figures:`).
+export interface Figure {
+  src: string;
+  caption?: string;
+}
+
 export interface NoteMeta {
   slug: string; // route id, e.g. "systems/append-only-logs"
   title: string;
@@ -23,6 +29,7 @@ export interface NoteMeta {
   status?: string; // optional badge, e.g. "shipped" / "wip" (used by projects)
   star: boolean; // featured — drawn with a ★ wherever it is listed
   artifacts: Artifact[]; // primary links (pdf, github, demo…) from frontmatter
+  figures: Figure[]; // images from the attachments, from frontmatter `figures:`
   html: string; // rendered markdown body
   wordCount: number;
   links: string[]; // note slugs this note points at (resolved wiki-links)

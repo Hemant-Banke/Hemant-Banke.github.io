@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import ArtifactLinks from "./ArtifactLinks";
+import { FigureStrip } from "./Figures";
 import { groupLabel } from "../content/manifest";
 import type { NoteMeta } from "../content/types";
 
@@ -47,6 +48,8 @@ export default function NoteItem({
       <ArtifactLinks artifacts={note.artifacts} className="item-links" />
 
       {note.summary && <p className="item-summary">{note.summary}</p>}
+
+      <FigureStrip figures={note.figures} slug={note.slug} />
 
       {tags.length > 0 && (
         <div className="item-tags">

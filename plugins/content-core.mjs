@@ -83,6 +83,19 @@ function parseArtifacts(value) {
     .filter((l) => l.href);
 }
 
+// Frontmatter `figures:` → images pulled from the page's attachments.
+// Accepts a list of {src, caption} or bare src strings.
+function parseFigures(value) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((f) => {
+      if (typeof f === "string") return { src: f };
+      const src = f && f.src != null ? String(f.src) : "";
+      return f && f.caption != null ? { src, caption: String(f.caption) } : { src };
+    })
+    .filter((f) => f.src);
+}
+
 // Replace [[wiki-links]] with anchors, protecting code spans/blocks.
 function transformWikiLinks(body, resolve) {
   const links = new Set();
@@ -145,6 +158,7 @@ export async function buildManifest(gardenDir) {
       status: data.status ? String(data.status) : undefined,
       star: data.star === true || data.star === "true" || data.featured === true,
       artifacts: parseArtifacts(data.links),
+      figures: parseFigures(data.figures),
       body: content,
     });
   }
@@ -171,9 +185,17 @@ export async function buildManifest(gardenDir) {
   // Mark the post's opening paragraph (the first top-level <p> whose text
   // starts with a letter — not a link line, an italic note or a quote) as the
   // lede, which gets the decorated drop cap.
+  // A paragraph may open with inline emphasis ("**Expected Goals (xG)**
+  // scores…") and still be the lede; one that is *only* emphasis (a
+  // "*Supervisor: …*" line or a bold pseudo-heading) is not.
   const markLede = (html) => {
-    const re = /<p>(?=\p{L})/gu;
+    const re = /<p>([\s\S]*?)<\/p>/g;
     for (let m; (m = re.exec(html)); ) {
+      const inner = m[1];
+      const startsWithText = /^(?:<(?:strong|em|b|i)>)*\p{L}/u.test(inner);
+      const onlyEmphasis =
+        inner.replace(/<(strong|em|b|i)>[\s\S]*?<\/\1>/g, "").trim() === "";
+      if (!startsWithText || onlyEmphasis) continue;
       const before = html.slice(0, m.index);
       const depth =
         (before.match(/<blockquote/g) || []).length -
@@ -200,6 +222,7 @@ export async function buildManifest(gardenDir) {
       status: n.status,
       star: n.star,
       artifacts: n.artifacts,
+      figures: n.figures,
       html: markLede(md.render(out)),
       wordCount: wordCount(n.body),
       links,

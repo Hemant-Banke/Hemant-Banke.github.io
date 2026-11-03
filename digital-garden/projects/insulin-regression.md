@@ -7,6 +7,15 @@ byline: with Bhushan Suresh Malgunkar, Sayantan Deb Barman · guided by Prof. Dr
 links:
   - label: report
     href: /artifacts/project_reports/Predicting%20Insulin%20Levels%20via%20Regression%20Modeling.pdf
+figures:
+  - src: /artifacts/figures/insulin-regression/correlation.webp
+    caption: "Correlation between the variables and patient group"
+  - src: /artifacts/figures/insulin-regression/cooks-distance.webp
+    caption: "Cook's distance, flagging influential observations"
+  - src: /artifacts/figures/insulin-regression/component-residual.webp
+    caption: "Component + residual plots showing curvature"
+  - src: /artifacts/figures/insulin-regression/fitted-vs-actual.webp
+    caption: "Fitted vs. actual insulin for the final model"
 ---
 
 *Supervisor: Prof. Dr. Swagata Nandi, ISI New Delhi*

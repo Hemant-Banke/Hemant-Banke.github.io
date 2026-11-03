@@ -7,6 +7,13 @@ byline: solo · guided by Prof. Dr. Abhay G. Bhatt · ISI Delhi
 links:
   - label: notebook
     href: /artifacts/project_reports/Simulation%20and%20Analysis%20of%20Markov%20Chains.pdf
+figures:
+  - src: /artifacts/figures/markov-chain-simulation/stationary-mse.webp
+    caption: "MSE of the empirical stationary distribution over steps"
+  - src: /artifacts/figures/markov-chain-simulation/alternating-tpm.webp
+    caption: "Paths of a chain alternating between two TPMs"
+  - src: /artifacts/figures/markov-chain-simulation/pi-noise-sensitivity.webp
+    caption: "Stationary-distribution error under TPM noise, (1−ε)P + εQ"
 ---
 
 *Supervisor: Prof. Dr. Abhay G. Bhatt, ISI Delhi*

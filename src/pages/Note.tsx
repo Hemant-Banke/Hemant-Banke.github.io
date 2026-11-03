@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import ArtifactLinks from "../components/ArtifactLinks";
+import { FigureGallery } from "../components/Figures";
 import GraphDock from "../components/GraphDock";
 import NoteBody from "../components/NoteBody";
 import { getNote, noteSubgraph } from "../content/manifest";
@@ -57,6 +58,8 @@ export default function Note() {
         </header>
 
         <NoteBody html={note.html} />
+
+        <FigureGallery figures={note.figures} />
 
         {note.tags.length > 0 && (
           <footer className="note-foot">

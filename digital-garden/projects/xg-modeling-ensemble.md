@@ -7,6 +7,15 @@ byline: with Sayantan Deb Barman, Soham Majumdar · guided by Prof. Dr. Deepayan
 links:
   - label: report
     href: /artifacts/project_reports/Building%20Expected%20Goals%20(xG)%20Model%20using%20Ensemble%20Methods%20in%20Football%20Analytics.pdf
+figures:
+  - src: /artifacts/figures/xg-modeling-ensemble/all-shots.webp
+    caption: "Every shot in the dataset, coloured by velocity"
+  - src: /artifacts/figures/xg-modeling-ensemble/incone.webp
+    caption: "The incone feature: defenders inside the shot-to-goalposts cone"
+  - src: /artifacts/figures/xg-modeling-ensemble/xg-surface-stacked.webp
+    caption: "xG surface for a single freeze frame, stacked GBM (glmnet + rpart)"
+  - src: /artifacts/figures/xg-modeling-ensemble/roc-all-models.webp
+    caption: "ROC curves for all models"
 ---
 
 *Supervisor: Prof. Dr. Deepayan Sarkar, ISI Delhi*

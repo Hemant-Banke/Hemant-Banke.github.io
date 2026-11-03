@@ -10,6 +10,13 @@ links:
     href: /artifacts/project_reports/Nowcasting%20Stock%20Implied%20Volatility%20using%20Twitter.pdf
   - label: extension
     href: /artifacts/project_reports/Nowcasting%20Stock%20Implied%20Volatility%20using%20Twitter%20(Extension).pdf
+figures:
+  - src: /artifacts/figures/iv-nowcasting-twitter/sector-improvement.webp
+    caption: "AUC improvement over the dummy threshold, by sector"
+  - src: /artifacts/figures/iv-nowcasting-twitter/feature-importance.webp
+    caption: "Extension: GBM feature importance"
+  - src: /artifacts/figures/iv-nowcasting-twitter/roc-gbm.webp
+    caption: "Extension: GBM ROC curve on the test set"
 ---
 
 *Supervisor: Prof. Dr. Diganta Mukherjee, ISI Kolkata*

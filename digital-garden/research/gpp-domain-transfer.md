@@ -10,6 +10,17 @@ links:
     href: /artifacts/project_reports/Improved%20terrestrial%20Gross%20Primary%20Productivity%20(GPP)%20estimation%20using%20multisource%20Data/Project%20Report.pdf
   - label: slides
     href: /artifacts/project_reports/Improved%20terrestrial%20Gross%20Primary%20Productivity%20(GPP)%20estimation%20using%20multisource%20Data/Endterm%20Presentation.pdf
+figures:
+  - src: /artifacts/figures/gpp-domain-transfer/au-flux-towers.webp
+    caption: "Australian flux towers used for training"
+  - src: /artifacts/figures/gpp-domain-transfer/rf-importance.webp
+    caption: "Random-forest feature importance: LAI and LSWI lead"
+  - src: /artifacts/figures/gpp-domain-transfer/india-gpp.webp
+    caption: "Estimated GPP over India"
+  - src: /artifacts/figures/gpp-domain-transfer/india-drift.webp
+    caption: "Estimated concept drift across India"
+  - src: /artifacts/figures/gpp-domain-transfer/dle-f1-delta.webp
+    caption: "Direct Loss Estimation: F1 against the threshold δ"
 ---
 
 *Supervisor: Prof. Dr. B. Uma Shankar, ISI Kolkata*

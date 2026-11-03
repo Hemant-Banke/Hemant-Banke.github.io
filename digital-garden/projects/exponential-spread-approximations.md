@@ -7,6 +7,11 @@ byline: solo · statistical computing exercise · guided by Prof. Dr. Sourabh Bh
 links:
   - label: writeup
     href: /artifacts/project_reports/Edge%20Worth%20and%20Saddle%20Point%20Approximations%20of%20density.pdf
+figures:
+  - src: /artifacts/figures/exponential-spread-approximations/density.webp
+    caption: "Exact density vs. Edgeworth and saddlepoint approximations (n = 10)"
+  - src: /artifacts/figures/exponential-spread-approximations/abs-error.webp
+    caption: "Absolute error of each approximation"
 ---
 
 *Supervisor: Prof. Dr. Sourabh Bhattacharya, ISI Kolkata*

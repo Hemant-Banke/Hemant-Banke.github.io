@@ -7,6 +7,15 @@ byline: with Borish Jha · ISI Kolkata
 links:
   - label: slides
     href: /artifacts/project_reports/Subspace%20Clustering.pdf
+figures:
+  - src: /artifacts/figures/subspace-clustering/subspaces.webp
+    caption: "Clusters living in different subspaces of ℝ³"
+  - src: /artifacts/figures/subspace-clustering/synthetic-3d.webp
+    caption: "Synthetic axis-aligned clusters"
+  - src: /artifacts/figures/subspace-clustering/proclus-projection.webp
+    caption: "PROCLUS clusters, projected onto two dimensions"
+  - src: /artifacts/figures/subspace-clustering/mnist-mean-digits.webp
+    caption: "Average pixel value of each MNIST digit"
 ---
 
 Ordinary clustering assumes every point lives in the same feature space.
