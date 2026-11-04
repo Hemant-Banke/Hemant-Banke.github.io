@@ -112,3 +112,29 @@ export function useDocumentTitle(page?: string): void {
     document.title = page ? `${page} | ${site.name}` : site.name;
   }, [page]);
 }
+
+/**
+ * Keeps something mounted for `ms` after `open` turns false, so it can play
+ * an exit animation. `leaving` is true during that window (put it on a
+ * class). Under reduced motion it unmounts immediately.
+ */
+export function usePresence(
+  open: boolean,
+  ms: number,
+): { mounted: boolean; leaving: boolean } {
+  const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(open);
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      return;
+    }
+    if (reduced) {
+      setMounted(false);
+      return;
+    }
+    const t = window.setTimeout(() => setMounted(false), ms);
+    return () => window.clearTimeout(t);
+  }, [open, ms, reduced]);
+  return { mounted: open || mounted, leaving: !open && mounted };
+}

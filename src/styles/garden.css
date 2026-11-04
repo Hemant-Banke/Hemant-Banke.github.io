@@ -294,14 +294,26 @@
   transform-origin: top right;
   animation: graph-dock-open 0.16s ease-out;
 }
+/* exit: shrink back into the thumbnail's corner */
+.graph-dock-win.is-leaving {
+  pointer-events: none;
+  animation: graph-dock-close 0.14s ease-in forwards;
+}
 @keyframes graph-dock-open {
   from {
     opacity: 0;
     transform: scale(0.3);
   }
 }
+@keyframes graph-dock-close {
+  to {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .graph-dock-win {
+  .graph-dock-win,
+  .graph-dock-win.is-leaving {
     animation: none;
   }
 }
@@ -646,11 +658,39 @@
   padding: clamp(0.5rem, 3vw, 2rem);
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(3px);
-  animation: iv-in 0.14s ease-out;
+  animation: iv-fade-in 0.16s ease-out;
 }
-@keyframes iv-in {
+.iv-win {
+  animation: iv-win-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+/* exit (usePresence keeps the viewer mounted ~160ms while this plays) */
+.iv.is-leaving {
+  pointer-events: none;
+  animation: iv-fade-out 0.16s ease-in forwards;
+}
+.iv.is-leaving .iv-win {
+  animation: iv-win-out 0.16s ease-in forwards;
+}
+@keyframes iv-fade-in {
   from {
     opacity: 0;
+  }
+}
+@keyframes iv-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes iv-win-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+@keyframes iv-win-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
   }
 }
 .iv-win {
@@ -806,7 +846,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .iv {
+  .iv,
+  .iv-win,
+  .iv.is-leaving,
+  .iv.is-leaving .iv-win {
     animation: none;
   }
 }

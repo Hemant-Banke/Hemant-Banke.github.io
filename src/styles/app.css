@@ -11,6 +11,19 @@
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
+  transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+/* The figure viewer (ImageViewer.tsx) tucks the header up out of the top
+   margin while it's open, and lets it slide back down as it closes. */
+:root[data-viewer="open"] .nav {
+  transform: translateY(-100%);
+  transition-timing-function: ease-in;
+  transition-duration: 0.18s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    transition: none;
+  }
 }
 .nav-row {
   display: flex;
@@ -29,6 +42,86 @@
 }
 .nav-brand:hover {
   border: none;
+}
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  line-height: 1;
+}
+/* Trim the name's box to cap-height…baseline so flex centring lines the
+   capitals up with the avatar. Newsreader's line box is centred 0.1em
+   below its cap centre (asc .735 / desc .265 / cap .67), which otherwise
+   leaves empty descender space under "Hemant." */
+.nav-brand-text {
+  text-box: trim-both cap alphabetic;
+}
+@supports not (text-box: trim-both cap alphabetic) {
+  .nav-brand-text {
+    transform: translateY(0.1em);
+  }
+}
+.nav-brand-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav-avatar {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* Desktop hover preview: a small terminal-framed window under the avatar. */
+.nav-avatar-pop {
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  left: -0.4rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--bg-1);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.3);
+  pointer-events: none;
+  transform-origin: 1rem 0;
+  animation: nav-avatar-pop 0.16s ease-out;
+}
+.nav-avatar-pop img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+}
+.nav-avatar-cap {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+}
+/* exit: the same motion reversed, back toward the avatar */
+.nav-avatar-pop.is-leaving {
+  animation: nav-avatar-unpop 0.14s ease-in forwards;
+}
+@keyframes nav-avatar-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(-4px);
+  }
+}
+@keyframes nav-avatar-unpop {
+  to {
+    opacity: 0;
+    transform: scale(0.92) translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-avatar-pop,
+  .nav-avatar-pop.is-leaving {
+    animation: none;
+  }
 }
 .nav-brand .dim {
   color: var(--dim);

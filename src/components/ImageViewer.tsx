@@ -31,9 +31,11 @@ export default function ImageViewer({
   index,
   onIndex,
   onClose,
+  leaving = false,
 }: {
   figures: Figure[];
   index: number;
+  leaving?: boolean; // playing the exit animation; ignore input
   onIndex: (i: number) => void;
   onClose: () => void;
 }) {
@@ -143,19 +145,41 @@ export default function ImageViewer({
   const fit = useCallback(() => zoomTo(1), [zoomTo]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
-  // Keyboard, scroll lock, focus handoff.
+  // Scroll lock + focus handoff. Lock on <html>, not <body>: html has
+  // overflow-x: clip, so a body overflow wouldn't reach the viewport — it'd
+  // make body its own scroll container and un-stick the sticky nav (the
+  // "header jumps" bug). The stable gutter stops a sideways shift when the
+  // scrollbar goes away.
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+    const root = document.documentElement;
+    const prev = { overflow: root.style.overflow, gutter: root.style.scrollbarGutter };
+    root.style.overflow = "hidden";
+    root.style.scrollbarGutter = "stable";
     return () => {
-      document.body.style.overflow = prevOverflow;
-      opener?.focus?.();
+      root.style.overflow = prev.overflow;
+      root.style.scrollbarGutter = prev.gutter;
+      opener?.focus?.({ preventScroll: true });
     };
   }, []);
 
+  // While the viewer is up, the site header slides out of the top margin;
+  // it slides back in as the viewer starts closing (see .nav in app.css).
   useEffect(() => {
+    const root = document.documentElement;
+    if (leaving) {
+      delete root.dataset.viewer;
+      return;
+    }
+    root.dataset.viewer = "open";
+    return () => {
+      delete root.dataset.viewer;
+    };
+  }, [leaving]);
+
+  useEffect(() => {
+    if (leaving) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowRight") go(1);
@@ -168,7 +192,7 @@ export default function ImageViewer({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, onClose, zoomBy, fit]);
+  }, [go, onClose, zoomBy, fit, leaving]);
 
   // Wheel zoom about the cursor (needs a non-passive listener), and
   // re-bound the pan when the window resizes.
@@ -280,7 +304,7 @@ export default function ImageViewer({
   const zoomed = view.s > 1;
   return createPortal(
     <div
-      className={"iv" + (dragging ? " is-dragging" : "")}
+      className={"iv" + (dragging ? " is-dragging" : "") + (leaving ? " is-leaving" : "")}
       role="dialog"
       aria-modal="true"
       aria-label={`figure ${index + 1} of ${n}`}

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Figure } from "../content/types";
+import { usePresence } from "../lib/hooks";
 import ImageViewer from "./ImageViewer";
 
 /**
@@ -9,6 +10,10 @@ import ImageViewer from "./ImageViewer";
  */
 export function FigureGallery({ figures }: { figures: Figure[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  // Remember the last figure so the viewer can animate out showing it.
+  const last = useRef(0);
+  if (open !== null) last.current = open;
+  const viewer = usePresence(open !== null, 160);
   if (!figures?.length) return null;
   return (
     <section className="figures" aria-label="figures">
@@ -41,10 +46,11 @@ export function FigureGallery({ figures }: { figures: Figure[] }) {
           </figure>
         ))}
       </div>
-      {open !== null && (
+      {viewer.mounted && (
         <ImageViewer
           figures={figures}
-          index={open}
+          index={last.current}
+          leaving={viewer.leaving}
           onIndex={setOpen}
           onClose={() => setOpen(null)}
         />

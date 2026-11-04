@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import AsciiGraph from "./AsciiGraph";
+import { usePresence } from "../lib/hooks";
 import type { GraphEdge, GraphNode, GraphPositions } from "../content/types";
 
 const PHONE = "(max-width: 640px)";
@@ -59,6 +60,8 @@ export default function GraphDock({
   }, [open]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  // Stay mounted briefly after closing so the window can shrink back.
+  const win = usePresence(open, 140);
 
   if (phone) return null;
 
@@ -82,8 +85,12 @@ export default function GraphDock({
         />
       </button>
 
-      {open && (
-        <div className="graph-dock-win box" role="dialog" aria-label="local graph">
+      {win.mounted && (
+        <div
+          className={"graph-dock-win box" + (win.leaving ? " is-leaving" : "")}
+          role="dialog"
+          aria-label="local graph"
+        >
           <div className="graph-dock-bar">
             <span className="accent-cyan">local graph</span>
             <span className="dim graph-dock-hint">drag · scroll · click ●</span>
