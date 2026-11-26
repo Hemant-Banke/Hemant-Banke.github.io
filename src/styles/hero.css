@@ -258,13 +258,14 @@
 .home-recent {
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
 }
+/* the "view all" / "open graph" buttons at the right of a home section head:
+   hero .btn, a touch smaller centred on the heading beside them */
 .home-recent-all {
   margin-left: auto;
   flex-shrink: 0;
   white-space: nowrap;
-}
-.home-recent-all:hover {
-  color: var(--green);
+  font-size: 0.85rem;
+  padding: 0.35rem 0.85rem;
 }
 
 /* Phones: the field collapses from a half-screen column to a thin band above

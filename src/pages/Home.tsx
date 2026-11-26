@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Formatted from "../components/Formatted";
 import HeroSim from "../components/HeroSim";
 import Socials from "../components/Socials";
-import WorkTabs from "../components/WorkTabs";
+import WorkSection from "../components/WorkSection";
 import { site } from "../data/site";
 import NoteItem from "../components/NoteItem";
 import { recentNotes } from "../content/manifest";
@@ -72,15 +72,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="layout home-work">
-        <WorkTabs />
-      </section>
+      <WorkSection group="research" title="Research" href="/research" />
+      <WorkSection group="projects" title="Projects" href="/projects" />
 
       <section className="layout home-recent">
         <div className="section-head">
           <h2 className="work-title">Recently in the garden</h2>
-          <Link to="/digital-garden" className="home-recent-all dim">
-            [ <span className="hide-phone">open </span>graph → ]
+          <Link to="/digital-garden" className="btn home-recent-all">
+            ▸ open graph
           </Link>
         </div>
         <div className="item-list">

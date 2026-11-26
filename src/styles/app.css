@@ -600,102 +600,24 @@
   margin-left: 1ch;
 }
 
-/* ---- home: research / projects tabs ------------------------------------- */
+/* ---- home: research / projects previews ------------------------------- */
 .home-work {
   padding-top: clamp(2.5rem, 6vw, 4.5rem);
-}
-.work-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  margin-bottom: 1.4rem;
 }
 .work-title {
   font-size: clamp(1.9rem, 4vw, 2.6rem);
   margin: 0;
 }
-/* Segmented switch: one bordered rail, the active segment filled. */
-.work-switch {
-  display: inline-flex;
-  border: 1px solid var(--line);
-  background: var(--bg-1);
-  padding: 3px;
-  gap: 3px;
-}
-.work-switch-btn {
-  font: inherit;
-  font-size: 0.85rem;
-  padding: 0.3rem 0.9rem;
-  border: none;
-  background: none;
-  color: var(--dim);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.12s ease, background 0.12s ease;
-}
-.work-switch-btn:hover {
-  color: var(--ink-strong);
-}
-.work-switch-btn[aria-selected="true"] {
-  background: var(--bg-2);
-  color: var(--green);
-}
-.work-switch-n {
-  margin-left: 0.8ch;
-  font-size: 0.75rem;
-  color: var(--dimmer);
-}
-.work-switch-btn[aria-selected="true"] .work-switch-n {
-  color: var(--dim);
-}
-.work-switch-btn:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: -2px;
-}
 
-/* The panel is re-keyed per tab, so this plays on every switch: the new list
-   slides in from the side of the segment you picked. */
-@media (prefers-reduced-motion: no-preference) {
-  .work-panel {
-    animation: work-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .work-panel.from-left {
-    --from: -14px;
-  }
-  .work-panel.from-right {
-    --from: 14px;
-  }
-}
-@keyframes work-in {
-  from {
-    opacity: 0;
-    transform: translateX(var(--from, 0));
-  }
-}
-.work-all {
-  display: inline-block;
-  margin-top: 1.2rem;
-  font-size: 0.85rem;
-  color: var(--dim);
-}
-.work-all:hover {
-  color: var(--green);
-}
-
+.home-work .section-head,
 .home-recent .section-head {
-  align-items: flex-end;
+  align-items: center;
   flex-wrap: nowrap;
   margin-bottom: 1.4rem;
 }
+.home-work .section-head h2,
 .home-recent .section-head h2 {
   min-width: 0;
-}
-@media (max-width: 700px) {
-  .hide-phone {
-    display: none;
-  }
 }
 /* ---- filter / sort browser ---- */
 .browser-controls {
