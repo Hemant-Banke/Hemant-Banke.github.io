@@ -1,5 +1,5 @@
 ---
-title: RL for Goal-Based Wealth Management with Debt Decisions
+title: RL for Goal-Based Wealth Management with Voluntary Debt Decisions
 date: 2026-08-01
 tags: [reinforcement-learning, statistics, quant]
 summary: Solving goal-based wealth management as a long-horizon stochastic optimal control problem via RL, extending the standard formulation to heterogeneous accounts and voluntary debt decisions.

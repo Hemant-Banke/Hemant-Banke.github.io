@@ -1,6 +1,6 @@
 ---
-title: Multi-Agent RL for Defensive Coordination in Soccer
-date: 2026-08-01
+title: Multi-Agent RL for Optimizing Defensive Plays under Co-optimizing Attackers in Soccer
+date: 2026-09-01
 tags: [reinforcement-learning, MARL, statistics]
 summary: Reframing defensive positioning as a two-team Markov game — offline-to-online minimax self-play against an adaptive learned opponent, with an OBSO-based reward.
 byline: with Soham Majumder, Leuphana University of Lüneburg
