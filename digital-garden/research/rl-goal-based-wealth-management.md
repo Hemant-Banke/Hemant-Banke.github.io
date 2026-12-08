@@ -13,7 +13,7 @@ status: ongoing
 
 **Summary**: Goal-Based Wealth Management (GBWM) with heterogenous accounts and voluntary debt decisions, as a Reinforcement learning problem.
 
-**Description**: The existing literature of GBWM largely focuses on a single pool of wealth that is to be distributed across goals in future. We aim to extend the theory to multiple heterogeneous accounts including existing debt, and voluntary debt decisions to fund goals. We have formulated the resultant **stochastic optimal control problem**, goal frontiers balancing expected funding with probability of full funding, probability of ruin, analytical contributions in simpler cases, and are currently experimenting with Reinforcement Learning methods to find optimal policies in general settings.
+**Description**: The existing literature of GBWM largely focuses on a single pool of wealth that is to be distributed across goals in future. We aim to extend the theory to multiple heterogeneous accounts including existing debt, and voluntary debt decisions to fund goals. We have formulated the resultant **stochastic optimal control problem**, worked on goal frontiers balancing expected funding with probability of full funding, probability of ruin, analytical contributions in simpler cases, and are currently experimenting with Reinforcement Learning methods to find optimal policies in general settings.
 
 **Outcome (Ongoing)**: Extension of GBWM literature, and an RL approach to find optimal policies over multiple accounts and voluntary debt decisions.
 

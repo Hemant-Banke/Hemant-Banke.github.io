@@ -3,14 +3,14 @@ title: Multi-Agent RL for Optimizing Defensive Plays against Co-optimizing Attac
 date: 2026-09-01
 tags: [reinforcement-learning, MARL, statistics]
 dropcap: false
-summary: An offline-to-online learning approach to find human-plausible policies for the defending team, that reach near-Nash equilibrium against responsive attackers. 
+summary: An offline-to-online learning approach to find human-plausible policies for the defending team, that reach epsilon-Nash equilibrium against responsive attackers. 
 byline: with Soham Majumder, Leuphana University of Lüneburg
 status: ongoing
 ---
 
 **I am actively finalizing the Draft. It will be available on this link soon.**
 
-**Summary**: An offline-to-online learning approach to find human-plausible policies for the defending team, that reach near-Nash equilibrium against responsive attackers.
+**Summary**: An offline-to-online learning approach to find human-plausible policies for the defending team, that reach epsilon-Nash equilibrium against responsive attackers.
 
 **Description**: The existing work in Soccer analytics involving optimizing positions/plays treats the opponents as part of the environment, which is not realistic. We aim to optimize defensive plays in presence of co-optimizing attackers. We have formulated the play as a two-team zero-sum Markov game with a physics-based reward (Off-ball scoring opportunity). Our architecture uses Graph Transformer blocks with divided space-time attention over play graphs, pooled critic heads, and actor heads for the two teams, keeping the architecture aligned with CTDE. We propose a hybrid offline-to-online learning method, training offline using Implicit Q-Learning (IQL) to avoid out of data actions. For the online phase, we are experimenting with PSRO-based adversarial self-play with MAPPO oracles, anchored towards the offline policy. This hybrid learning ensures our policies stay human-plausible while also benefiting from self-play methods to converge to an epsilon-Nash equilibrium. We use the estimated Nash gap as metric for progress.
 
