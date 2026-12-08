@@ -33,7 +33,7 @@ geometric inductive bias; and differentiable planning through a model containing
 I believe that this line of study can significantly impact the future of intelligence and our understanding of
 environments with multiple co-learning agents, and I find it incredibly fascinating.
 
-My over-arching goal is to prove that Mean-field theory is applicable in multi-agent cases, implying that the
+My over-arching goal is to understand if the
 many complex interactions of individual agents can be approximated using some simple rules. I am drawn to the
 field of artificial-life (Alife) as it works on simulating *’worlds’* with *’agents’* acting through simple rules and
 studying their emergent properties. I cannot help but think, if on large-scale, agents can be approximated, then
