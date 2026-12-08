@@ -13,7 +13,7 @@ static, deployed to GitHub Pages (root domain, `base: '/'`).
 - **Content pipeline** — `plugins/vite-plugin-content.ts` scans `digital-garden/`, parses
   frontmatter (`gray-matter`), renders Markdown (`markdown-it`), resolves
   `[[wiki-links]]`, marks each post's opening prose paragraph `p.lede` (it
-  gets the IM Fell drop cap in `garden.css`), and emits `src/generated/manifest.json` (gitignored) with
+  gets the IM Fell drop cap in `garden.css`; `dropcap: false` in frontmatter skips it), and emits `src/generated/manifest.json` (gitignored) with
   `{ notes, groups, graph:{nodes,edges}, tree }`. Types in `src/content/types.ts`;
   typed access via `src/content/manifest.ts`.
   - The manifest is generated at dev-server start / build. If you run `tsc`

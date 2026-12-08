@@ -2,31 +2,22 @@
 title: Multi-Agent RL for Optimizing Defensive Plays under Co-optimizing Attackers in Soccer
 date: 2026-09-01
 tags: [reinforcement-learning, MARL, statistics]
-summary: Reframing defensive positioning as a two-team Markov game — offline-to-online minimax self-play against an adaptive learned opponent, with an OBSO-based reward.
+dropcap: false
+summary: An offline-to-online learning approach to find human-plausible policies for the defending team that reach near-Nash equilibrium, against responsive attackers. 
 byline: with Soham Majumder, Leuphana University of Lüneburg
 status: ongoing
 ---
 
-Formulating defensive positioning as a two-team zero-sum Markov game, aiming to be the first framework to optimize defensive trajectories under co-adapting attackers. Designing a **graph-transformer policy** over spatiotemporal player graphs using **factorized space-time attention**, to handle variable player counts and play durations, while keeping architecture aligned with **CTDE**.
+**I am actively finalizing the Draft. It will be available on this link soon.**
 
-Developing an **offline-to-online** training pipeline (IQL pre-training followed by adversarial self-play refinement with trust-region constraints) on a physics-based reward, with per-agent **counterfactual credit assignment** and theoretical grounding via the **simulation lemma** and concentrability.
+**Aim**: Optimizing Defensive Plays in Soccer under co-optimizing attackers using Multi-Agent RL
 
+**Description**: The existing work in Soccer analytics involving optimizing positions/plays treats the opponents as part of the environment, which is not realistic. We aim to optimize defensive plays in presence of co-optimizing attackers. We have formulated the play as a two-team zero-sum Markov game with a physics-based reward (Off-ball scoring opportunity). Our architecture uses Graph Transformer blocks with divided space-time attention over play graphs, pooled critic heads, and actor heads for the two teams, keeping the architecture aligned with CTDE. We propose a hybrid offline-to-online learning method, training offline using Implicit Q-Learning (IQL) to avoid out of data actions. For the online phase we are experimenting with PSRO-based adversarial self-play with MAPPO oracles, anchored towards the offline policy. This hybrid learning ensures our policies stay human-plausible while also benefiting from self-play methods to converge to an epsilon-Nash equilibrium. We use the estimated Nash gap as metric for progress.
 
-[[Ensemble Methods for Expected Goals (xG) Modeling|The xG project]] treats
-each shot in isolation: given this configuration of players, what's the
-probability of a goal. It has nothing to say about how a defense should
-*position itself* before the shot happens, that's a coordination problem
-among multiple agents reacting to each other.
+This work evolved from [[Ensemble Methods for Expected Goals (xG) Modeling|my xG project]].
 
-This work models attacker and defender as a **two-team Markov game** and
-solves it via **minimax self-play**: policies are pretrained offline on
-player-tracking data, then fine-tuned online against an adaptive learned
-opponent, going from offline behavioral cloning to online seeking equilibrium. \
-The reward is built on change in **OBSO** (Off-Ball Scoring
-Opportunity), which scores space rather than events, letting the reward
-signal reflect defensive positioning quality even on possessions that never
-produce a shot. 
+**Outcome (Ongoing)**: Policies for optimal soccer plays for both teams. We are currently experimenting with the online phase.
 
-We are currently experimenting with the architecture and training the offline policies for defenders and attackers.
+**Role**: Working with Soham Majumder; Equal Contribution. I worked on formulating the problem, coding the architecture and RL methods. We consult and make design decisions together.
 
-**Tools Used**: Reinforcement Learning, MARL, Offline and Online methods, Graph Attention Networks (GATs), Attention and Transformers, Python
+**Tools Used**: Reinforcement Learning, MARL, Offline and Online learning, Graph Attention Networks (GATs), Attention and Transformers, Python

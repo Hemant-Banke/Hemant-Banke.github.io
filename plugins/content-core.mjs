@@ -157,6 +157,8 @@ export async function buildManifest(gardenDir) {
       byline: data.byline ? String(data.byline) : undefined,
       status: data.status ? String(data.status) : undefined,
       star: data.star === true || data.star === "true" || data.featured === true,
+      // `dropcap: false` in frontmatter turns off the decorated initial.
+      dropcap: !(data.dropcap === false || data.dropcap === "false"),
       artifacts: parseArtifacts(data.links),
       figures: parseFigures(data.figures),
       body: content,
@@ -223,7 +225,7 @@ export async function buildManifest(gardenDir) {
       star: n.star,
       artifacts: n.artifacts,
       figures: n.figures,
-      html: markLede(md.render(out)),
+      html: n.dropcap ? markLede(md.render(out)) : md.render(out),
       wordCount: wordCount(n.body),
       links,
       brokenLinks: broken,
