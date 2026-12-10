@@ -6,9 +6,12 @@ dropcap: false
 summary: Solving goal-based wealth management as a long-horizon stochastic optimal control problem via RL, extending the standard formulation to heterogeneous accounts and voluntary debt decisions.
 byline: with Justin Morris Krieger, Wells Fargo and Olin Business School at Washington University
 status: ongoing
+links:
+  - label: Draft Paper
+    href: /artifacts/project_reports/GBWM/draft_paper.pdf
 ---
 
-**I am actively finalizing the Draft. It will be available on this link soon.**
+**The linked paper is a working copy. I am actively finalizing the Draft and the stable version will be available by 13 Dec 2026. Thankyou!**
 
 
 **Summary**: Goal-Based Wealth Management (GBWM) with heterogenous accounts and voluntary debt decisions, as a Reinforcement learning problem.

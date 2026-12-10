@@ -8,7 +8,7 @@ byline: with Soham Majumder, Leuphana University of Lüneburg
 status: ongoing
 ---
 
-**I am actively finalizing the Draft. It will be available on this link soon.**
+**I am actively finalizing the Draft and it will be available by 13 Dec 2026. Thankyou!**
 
 **Summary**: An offline-to-online learning approach to find human-plausible policies for the defending team, that reach epsilon-Nash equilibrium against responsive attackers.
 
