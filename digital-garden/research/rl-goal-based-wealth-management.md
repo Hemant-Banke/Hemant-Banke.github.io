@@ -11,7 +11,7 @@ links:
     href: /artifacts/project_reports/GBWM/draft_paper.pdf
 ---
 
-**The linked paper is a working copy. I am actively finalizing the Draft and the stable version will be available by 15 Dec 2026. Thankyou!**
+**The linked paper is a working copy. I am actively editing and adding sections to the draft. Please expect a copy synced with the current progress by 20 December 2026. Thankyou!**
 
 
 **Summary**: Goal-Based Wealth Management (GBWM) with heterogenous accounts and voluntary debt decisions, as a Reinforcement learning problem.
