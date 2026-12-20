@@ -11,7 +11,7 @@ links:
     href: /artifacts/project_reports/MARL_Hybrid/draft_paper.pdf
 ---
 
-**The linked paper is a working copy. I am actively editing and adding sections to the draft. Please expect a copy synced with the current progress by 20 December 2026. Thankyou!**
+**The linked paper is a working copy. I am actively editing and adding sections to the draft. Please expect a copy synced with the current progress very soon! Thankyou!**
 
 **Summary**: An offline-to-online learning approach to find human-plausible policies for the defending team, that reach epsilon-Nash equilibrium against responsive attackers.
 
