@@ -576,22 +576,23 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5ch;
-  border: 1px solid var(--line);
-  background: var(--bg-1);
-  padding: 0.15rem 0.8ch;
-  color: var(--cyan);
+  /* a solid deep-green chip with white text in both themes (white on
+     #197a48 is ~5.4:1; the bright dark-theme --green can't carry white) */
+  border: 1px solid #197a48;
+  background: #197a48;
+  padding: 0.2rem 0.9ch;
+  color: #fff;
   font-size: 0.85rem;
+  font-weight: 500;
   transition: all 0.12s ease;
 }
 .artifact:hover {
-  border-color: var(--cyan);
-  color: var(--ink-strong);
+  border-color: #0f5a33;
+  background: #0f5a33;
+  color: #fff;
 }
 .artifact-ic {
-  color: var(--dim);
-}
-.artifact:hover .artifact-ic {
-  color: var(--cyan);
+  color: #fff;
 }
 .note-artifacts {
   margin-top: 1.1rem;
